@@ -1,0 +1,6 @@
+# Decision policy. Costs are explicit assumptions; sensitivity is reported for each ratio.
+gain_good_approval: 1.0        # profit of approving a customer who repays (normalised units, ~ interest margin)
+loss_bad_approval: 5.0         # loss of approving a customer who defaults (normalised units, ~ LGD x EAD)
+cost_ratio_sensitivity: [3.0, 5.0, 10.0]
+# Approve iff expected profit > 0 under calibrated PD:  (1-PD)*gain - PD*loss > 0  <=>  PD < gain/(gain+loss)
+max_approval_rate: null         # optional business constraint (fraction); null = no constraint

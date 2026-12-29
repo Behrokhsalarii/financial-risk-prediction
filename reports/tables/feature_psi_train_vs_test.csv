@@ -1,0 +1,14 @@
+feature,psi_train_vs_test
+RevolvingUtilizationOfUnsecuredLines,0.00048621753752478537
+NumberOfTime30-59DaysPastDueNotWorse,2.2750054252995023e-06
+DebtRatio,0.0005504637877047951
+MonthlyIncome,0.0006075263907890867
+NumberOfOpenCreditLinesAndLoans,0.0004974105583424274
+NumberOfTimes90DaysLate,0.0
+NumberRealEstateLoansOrLines,4.93648135753181e-05
+NumberOfTime60-89DaysPastDueNotWorse,0.0
+NumberOfDependents,0.00015609551701398425
+MonthlyIncome_missing,0.0
+NumberOfDependents_missing,0.0
+SentinelFlag,0.0
+UtilizationOver1Flag,0.0

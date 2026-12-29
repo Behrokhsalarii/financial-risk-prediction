@@ -1,0 +1,37 @@
+# Central configuration. Every stochastic step reads `seed`; no magic numbers in code.
+seed: 42
+data:
+  raw_path: data/raw/cs-training.csv
+  sha256: "1d1a66d10042a3ff8ed4f7712f52c2701ccef1924509cc11420188f512af327a"  # sha256 of the ARFF mirror used for the audit
+  target: SeriousDlqin2yrs
+  sentinel_codes: [96, 98]
+  utilization_cap: 1.0          # utilisation is a share of limit; values above 1 are flagged and capped
+  min_age: 18                   # age <= 0 rows are dropped (data-quality rule, see data_dictionary.md)
+split:
+  test_size: 0.20
+  validation_size: 0.20         # fraction of the full data; train = remainder (60/20/20)
+  stratify: true
+caps:
+  quantile: 0.995               # capping quantile, learned on TRAIN only
+bootstrap:
+  n_resamples: 1000
+  ci: 0.95
+calibration:
+  n_bins_ece: 10
+  n_groups_hl: 10
+scorecard:
+  base_score: 600
+  pdo: 20
+  min_score: 300
+  max_score: 850
+  n_bins: 8
+  woe_smoothing: 0.5
+gbm:
+  max_rounds: 2000
+  early_stopping_rounds: 50
+  grid:
+    xgb_max_depth: [3, 5]
+    lgbm_num_leaves: [15, 31]
+    rf_min_samples_leaf: [50, 200]
+imbalance_ablation:
+  methods: [none, class_weight, smote]   # selected on validation only

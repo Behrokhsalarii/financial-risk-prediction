@@ -1,0 +1,91 @@
+{
+  "files": {
+    "challenger_lightgbm.txt": "390ae0e0958c792dc7ada4f099019455d7e99e1239528155f5ad9c86b6c16709",
+    "challenger_meta.json": "9c68dac3f7c4e10007c85519247805cff646bad02e9595eb526d37cd10d88dc1",
+    "scorecard.json": "bfacfc125555c4e4b0632a3dc5fb9cc7ea3989af4e4e3ab822e1a0027964a3a2"
+  },
+  "selected_challenger": "lightgbm_leaves15",
+  "selected_imbalance_method": "none",
+  "features": [
+    "RevolvingUtilizationOfUnsecuredLines",
+    "NumberOfTime30-59DaysPastDueNotWorse",
+    "DebtRatio",
+    "MonthlyIncome",
+    "NumberOfOpenCreditLinesAndLoans",
+    "NumberOfTimes90DaysLate",
+    "NumberRealEstateLoansOrLines",
+    "NumberOfTime60-89DaysPastDueNotWorse",
+    "NumberOfDependents",
+    "MonthlyIncome_missing",
+    "NumberOfDependents_missing",
+    "SentinelFlag",
+    "UtilizationOver1Flag"
+  ],
+  "protected_excluded_from_inputs": [
+    "age"
+  ],
+  "seed": 42,
+  "config": {
+    "seed": 42,
+    "data": {
+      "raw_path": "data/raw/cs-training.csv",
+      "sha256": "1d1a66d10042a3ff8ed4f7712f52c2701ccef1924509cc11420188f512af327a",
+      "target": "SeriousDlqin2yrs",
+      "sentinel_codes": [
+        96,
+        98
+      ],
+      "utilization_cap": 1.0,
+      "min_age": 18
+    },
+    "split": {
+      "test_size": 0.2,
+      "validation_size": 0.2,
+      "stratify": true
+    },
+    "caps": {
+      "quantile": 0.995
+    },
+    "bootstrap": {
+      "n_resamples": 1000,
+      "ci": 0.95
+    },
+    "calibration": {
+      "n_bins_ece": 10,
+      "n_groups_hl": 10
+    },
+    "scorecard": {
+      "base_score": 600,
+      "pdo": 20,
+      "min_score": 300,
+      "max_score": 850,
+      "n_bins": 8,
+      "woe_smoothing": 0.5
+    },
+    "gbm": {
+      "max_rounds": 2000,
+      "early_stopping_rounds": 50,
+      "grid": {
+        "xgb_max_depth": [
+          3,
+          5
+        ],
+        "lgbm_num_leaves": [
+          15,
+          31
+        ],
+        "rf_min_samples_leaf": [
+          50,
+          200
+        ]
+      }
+    },
+    "imbalance_ablation": {
+      "methods": [
+        "none",
+        "class_weight",
+        "smote"
+      ]
+    }
+  }
+}

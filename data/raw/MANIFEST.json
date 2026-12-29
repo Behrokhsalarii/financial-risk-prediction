@@ -1,0 +1,6 @@
+{
+  "arff_url": "https://www.openml.org/data/v1/download/22116561/Give-Me-Some-Credit.arff",
+  "arff_sha256": "1d1a66d10042a3ff8ed4f7712f52c2701ccef1924509cc11420188f512af327a",
+  "csv_sha256": "17ad61e697fa25cdeee8080570a1054c066128ac30520663be526ddf6a65011e",
+  "csv_rows": 150000
+}

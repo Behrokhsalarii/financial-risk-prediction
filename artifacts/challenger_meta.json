@@ -1,0 +1,54 @@
+{
+  "features": [
+    "RevolvingUtilizationOfUnsecuredLines",
+    "NumberOfTime30-59DaysPastDueNotWorse",
+    "DebtRatio",
+    "MonthlyIncome",
+    "NumberOfOpenCreditLinesAndLoans",
+    "NumberOfTimes90DaysLate",
+    "NumberRealEstateLoansOrLines",
+    "NumberOfTime60-89DaysPastDueNotWorse",
+    "NumberOfDependents",
+    "MonthlyIncome_missing",
+    "NumberOfDependents_missing",
+    "SentinelFlag",
+    "UtilizationOver1Flag"
+  ],
+  "caps": [
+    1.0,
+    4.0,
+    6194.029999999984,
+    34980.79999999958,
+    27.0,
+    3.0,
+    6.0,
+    2.0,
+    5.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0
+  ],
+  "medians": [
+    0.152766792,
+    0.0,
+    0.366605566,
+    5400.0,
+    8.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "kind": "lightgbm",
+  "platt": {
+    "method": "platt",
+    "coef": 1.0197345450151425,
+    "intercept": 0.039324146293648145
+  },
+  "booster_file": "challenger_lightgbm.txt"
+}

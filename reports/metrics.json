@@ -1,0 +1,278 @@
+{
+  "project": {
+    "name": "creditrisk",
+    "version": "1.0.0"
+  },
+  "data": {
+    "rows_in": 150000,
+    "dropped_age_below_min": 1,
+    "rows_with_sentinel_codes": 269,
+    "utilization_over_1": 3321,
+    "rows_out": 149999,
+    "rows_train": 89999,
+    "rows_validation": 30000,
+    "rows_test": 30000,
+    "default_rate_train": 0.06684518716874632,
+    "default_rate_validation": 0.06683333333333333,
+    "default_rate_test": 0.06683333333333333,
+    "missing_rate_income": 0.1972244136045956,
+    "missing_rate_dependents": 0.025966955188390983,
+    "rows_sentinel_96_98": 269
+  },
+  "selected": {
+    "imbalance_method": "none",
+    "challenger": "lightgbm_leaves15",
+    "challenger_val_log_loss": 0.1777900519434322
+  },
+  "validation_summary_champion": {
+    "auc": 0.8528676611739093,
+    "average_precision": 0.3979929173276144,
+    "ks": 0.5474883072725403,
+    "brier": 0.04941097667803945,
+    "log_loss": 0.1819394832690268,
+    "ece": 0.007119055642049187,
+    "hosmer_lemeshow_stat": 27.83342713580287,
+    "hosmer_lemeshow_p": 0.0005069799018185828,
+    "mean_predicted_pd": 0.06684767846765187,
+    "observed_default_rate": 0.06683333333333333,
+    "calibration_in_the_large_gap": 1.4345134318541342e-05,
+    "n": 30000,
+    "positives": 2005
+  },
+  "test_summaries": {
+    "scorecard_champion": {
+      "auc": 0.8564880618599955,
+      "average_precision": 0.3816561490128901,
+      "ks": 0.5556062513835076,
+      "brier": 0.05046622095642844,
+      "log_loss": 0.18371781579480498,
+      "ece": 0.008079291450112033,
+      "hosmer_lemeshow_stat": 49.92366172017567,
+      "hosmer_lemeshow_p": 4.2271478317701394e-08,
+      "mean_predicted_pd": 0.06693687218334404,
+      "observed_default_rate": 0.06683333333333333,
+      "calibration_in_the_large_gap": 0.00010353885001071483,
+      "n": 30000,
+      "positives": 2005
+    },
+    "challenger_lightgbm_leaves15": {
+      "auc": 0.8635254336029903,
+      "average_precision": 0.39465690980798684,
+      "ks": 0.5715590466591158,
+      "brier": 0.049192339557790794,
+      "log_loss": 0.17834162360412228,
+      "ece": 0.0021916346915506553,
+      "hosmer_lemeshow_stat": 9.880862164214756,
+      "hosmer_lemeshow_p": 0.2734876467412398,
+      "mean_predicted_pd": 0.06699359959500267,
+      "observed_default_rate": 0.06683333333333333,
+      "calibration_in_the_large_gap": 0.0001602662616693451,
+      "n": 30000,
+      "positives": 2005
+    },
+    "logistic_regression": {
+      "auc": 0.8528705027928482,
+      "average_precision": 0.3757044505047088,
+      "ks": 0.5520271477049473,
+      "brier": 0.050898326070526405,
+      "log_loss": 0.18609083454538938,
+      "ece": 0.00889833432231752,
+      "hosmer_lemeshow_stat": 68.848572338516,
+      "hosmer_lemeshow_p": 8.3277829077133e-12,
+      "mean_predicted_pd": 0.06718158817306014,
+      "observed_default_rate": 0.06683333333333333,
+      "calibration_in_the_large_gap": 0.00034825483972680815,
+      "n": 30000,
+      "positives": 2005
+    },
+    "random_forest": {
+      "auc": 0.8633445409516038,
+      "average_precision": 0.3906570995986815,
+      "ks": 0.5775500523561609,
+      "brier": 0.04939664391406895,
+      "log_loss": 0.1788202587225688,
+      "ece": 0.002047839655376482,
+      "hosmer_lemeshow_stat": 10.271311477844707,
+      "hosmer_lemeshow_p": 0.24649745462102124,
+      "mean_predicted_pd": 0.06657521052037034,
+      "observed_default_rate": 0.06683333333333333,
+      "calibration_in_the_large_gap": 0.0002581228129629881,
+      "n": 30000,
+      "positives": 2005
+    },
+    "scorecard_with_age_benchmark": {
+      "auc": 0.8596911276016068,
+      "average_precision": 0.38540555610165544,
+      "ks": 0.5636213983704785,
+      "brier": 0.05027077972175191,
+      "log_loss": 0.18263478504000505,
+      "ece": 0.007688847544600736,
+      "hosmer_lemeshow_stat": 41.97632398758794,
+      "hosmer_lemeshow_p": 1.3681706461099452e-06,
+      "mean_predicted_pd": 0.06706376648025442,
+      "observed_default_rate": 0.06683333333333333,
+      "calibration_in_the_large_gap": 0.00023043314692108852,
+      "n": 30000,
+      "positives": 2005
+    }
+  },
+  "test_bootstrap_ci": [
+    {
+      "model": "scorecard_champion",
+      "auc": 0.8564880618599955,
+      "auc_ci_low": 0.8473138650461155,
+      "auc_ci_high": 0.8654613741678733,
+      "ap": 0.3816561490128901,
+      "ap_ci_low": 0.3583257625930841,
+      "ap_ci_high": 0.4044545288840007
+    },
+    {
+      "model": "challenger_lightgbm_leaves15",
+      "auc": 0.8635254336029903,
+      "auc_ci_low": 0.8546286655352148,
+      "auc_ci_high": 0.8721608862201423,
+      "ap": 0.39465690980798684,
+      "ap_ci_low": 0.3699294039213394,
+      "ap_ci_high": 0.41790931944198584
+    },
+    {
+      "model": "logistic_regression",
+      "auc": 0.8528705027928482,
+      "auc_ci_low": 0.8438655323407913,
+      "auc_ci_high": 0.8619490228951843,
+      "ap": 0.3757044505047088,
+      "ap_ci_low": 0.3520457498880098,
+      "ap_ci_high": 0.3986470273244512
+    },
+    {
+      "model": "random_forest",
+      "auc": 0.8633445409516038,
+      "auc_ci_low": 0.8545540296545527,
+      "auc_ci_high": 0.8717522627125414,
+      "ap": 0.3906570995986815,
+      "ap_ci_low": 0.3659784461771261,
+      "ap_ci_high": 0.4133979164087852
+    }
+  ],
+  "paired_challenger_minus_champion_auc": {
+    "diff": 0.007037371742994791,
+    "ci_low": 0.004240068904408922,
+    "ci_high": 0.009872023099653498,
+    "n_valid_resamples": 1000
+  },
+  "paired_challenger_minus_champion_ap": {
+    "diff": 0.013000760795096766,
+    "ci_low": 0.002472152318772466,
+    "ci_high": 0.02444263750309402,
+    "n_valid_resamples": 1000
+  },
+  "policy": {
+    "gain": 1.0,
+    "loss": 5.0,
+    "breakeven_pd": 0.16666666666666666,
+    "optimal_val_threshold": 0.15,
+    "test": {
+      "naive_threshold_0.5": {
+        "threshold_pd": 0.5,
+        "approval_rate": 0.9774666666666667,
+        "approved_default_rate": 0.05527895239394353,
+        "bad_rejection_rate": 0.1915211970074813,
+        "profit_per_applicant": 0.6532666666666667,
+        "expected_loss_rate_approved": 0.052381303452890764
+      },
+      "breakeven_cutoff_from_costs": {
+        "threshold_pd": 0.16666666666766666,
+        "approval_rate": 0.9150666666666667,
+        "approved_default_rate": 0.03660935450968964,
+        "bad_rejection_rate": 0.49875311720698257,
+        "profit_per_applicant": 0.7140666666666666,
+        "expected_loss_rate_approved": 0.03666062202099284
+      },
+      "optimal_on_validation": {
+        "threshold_pd": 0.15,
+        "approval_rate": 0.9067666666666667,
+        "approved_default_rate": 0.03510642208579936,
+        "bad_rejection_rate": 0.5236907730673317,
+        "profit_per_applicant": 0.7157666666666667,
+        "expected_loss_rate_approved": 0.03554823545998199
+      }
+    },
+    "cost_ratio_sensitivity": [
+      {
+        "loss_to_gain_ratio": 3.0,
+        "breakeven_pd": 0.25,
+        "threshold_pd": 0.25,
+        "approval_rate": 0.9436666666666667,
+        "approved_default_rate": 0.043341575415047684,
+        "bad_rejection_rate": 0.38802992518703244,
+        "profit_per_applicant": 0.7800666666666667,
+        "expected_loss_rate_approved": 0.04170329097155201,
+        "naive_0.5_profit": 0.7613333333333333
+      },
+      {
+        "loss_to_gain_ratio": 5.0,
+        "breakeven_pd": 0.16666666666666666,
+        "threshold_pd": 0.16666666666666666,
+        "approval_rate": 0.9150666666666667,
+        "approved_default_rate": 0.03660935450968964,
+        "bad_rejection_rate": 0.49875311720698257,
+        "profit_per_applicant": 0.7140666666666666,
+        "expected_loss_rate_approved": 0.03666062202099284,
+        "naive_0.5_profit": 0.6532666666666667
+      },
+      {
+        "loss_to_gain_ratio": 10.0,
+        "breakeven_pd": 0.09090909090909091,
+        "threshold_pd": 0.09090909090909091,
+        "approval_rate": 0.8369666666666666,
+        "approved_default_rate": 0.027400533673184915,
+        "bad_rejection_rate": 0.656857855361596,
+        "profit_per_applicant": 0.5847,
+        "expected_loss_rate_approved": 0.02910944173856831,
+        "naive_0.5_profit": 0.3831
+      }
+    ]
+  },
+  "fairness": {
+    "dir_age62_vs_under62": {
+      "approval_rate_protected": 0.9702287304852959,
+      "approval_rate_reference": 0.8940976215669135,
+      "dir": 1.0851485420405906
+    },
+    "matched_risk": {
+      "mean_within_decile_approval_gap": 0.004761701998235957,
+      "max_abs_within_decile_gap": 0.047617019982359565,
+      "deciles_used": 10
+    },
+    "observed_default_rate_62plus": 0.02541449836621082,
+    "observed_default_rate_under62": 0.08257809265308,
+    "age_ablation_auc_cost": {
+      "diff": 0.003203065741611333,
+      "ci_low": 0.0015840057553457806,
+      "ci_high": 0.004859051205740157,
+      "n_valid_resamples": 1000
+    },
+    "scorecard_with_age_auc": 0.8596911276016068
+  },
+  "stability": {
+    "score_psi_train_vs_test": 0.00039984655538805253,
+    "score_psi_label": "stable",
+    "max_feature_psi": 0.0006075263907890867,
+    "time_based_oot_validation": "NOT POSSIBLE: dataset has no time column"
+  },
+  "reason_code_faithfulness": {
+    "rejected_sample": 2000,
+    "top_reason_counterfactual_flip_rate": 0.7895,
+    "method": "replace top reason feature with its best-scoring training bin value; count applicants whose PD falls below the break-even cut-off"
+  },
+  "artifact_round_trip_max_abs_diff": 0.0,
+  "artifact_files": {
+    "booster": "challenger_lightgbm.txt",
+    "meta": "challenger_meta.json"
+  },
+  "runtime_seconds": 118.4,
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.1.190+-x86_64-with-glibc2.41"
+  }
+}
