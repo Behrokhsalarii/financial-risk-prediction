@@ -1,14 +1,25 @@
-# Calibrated Consumer Credit Default Scoring
+# Financial Risk Model: Credit and Market Risk
 
-An end-to-end credit risk project: data-quality rules, leakage-proof training, a
-**WoE logistic scorecard with PDO scaling as the interpretable champion**, a
-**calibrated gradient-boosting challenger**, a **cost-based decision policy**, fairness
-monitoring for an ECOA-protected attribute, reason codes, a CLI, a FastAPI service,
-tests, CI, and validation documentation.
+One repository, two risk disciplines, both on public real data:
 
-> Scope: this is a research and portfolio-grade implementation on a public 2011 dataset
-> ("Give Me Some Credit"). It is **not** a production credit model. See
-> [docs/limitations.md](docs/limitations.md) before drawing any business conclusion.
+* **Credit risk** (`creditrisk`): leakage-proof default model; WoE/PDO scorecard as the interpretable champion; calibrated LightGBM challenger; cost-based decision policy; fairness monitoring for an ECOA-protected attribute; reason codes; CLI and FastAPI service.
+* **Market risk** (`marketrisk`): VaR and Expected Shortfall for a 60/40 equity–Treasury portfolio using FRED data; historical, EWMA-normal and Student-t estimators; out-of-sample backtests (Kupiec, Christoffersen, block bootstrap); Basel traffic light; Z2 ES test; stress windows; limits and a capital illustration.
+
+> Scope: research and portfolio-grade implementation on public data. Credit: a 2011 competition
+> dataset. Market: FRED series with an assumed portfolio. Neither is a production model. See
+> [docs/limitations.md](docs/limitations.md) and [docs/market/limitations.md](docs/market/limitations.md).
+
+## Market risk headline (latest day, 2026-12-24)
+
+| Measure | Value |
+|---|---|
+| 1-day 99% VaR, historical | USD 1.81m (1.81% of USD 100m) |
+| 1-day 99% VaR, EWMA normal / Student-t | USD 1.98m / USD 1.74m |
+| 1-day 97.5% ES, historical | USD 1.88m |
+| 99% breaches, last 250 days (HS / EWMA / t) | 3 (green) / 7 (yellow, plus 0.65) / 3 (green) |
+| Out-of-sample 99% breach rate (HS / EWMA / t) | 1.36% / 2.36% / 1.51%, expected 1.00% |
+
+Full results: [reports/market/market_results.md](reports/market/market_results.md). Methodology: [docs/market/methodology.md](docs/market/methodology.md). Figure: `reports/market/figures/var_backtest.png`.
 
 ## Headline results (held-out test, read once)
 
@@ -36,8 +47,9 @@ git clone <this repo> && cd credit-risk-scoring
 python -m venv .venv && source .venv/bin/activate
 make setup          # installs pinned dependencies (pyproject.toml)
 make data           # downloads public data, verifies SHA-256, converts to CSV
-make train          # full pipeline: ~2 minutes on 2 CPU cores
-make test           # 37 tests
+make train          # credit pipeline: ~2 minutes on 2 CPU cores
+make market         # market risk: downloads FRED data, runs VaR/ES backtests (~4 minutes)
+make test           # all tests
 creditrisk score --income 9000 --utilization 0.05 --debt-ratio 0.2
 make serve          # FastAPI at http://localhost:8000/docs
 ```
@@ -61,10 +73,12 @@ decision has exact reason codes.
 ## Repository layout
 
 ```
-configs/            base.yaml (seed, split, caps, grids), policy.yaml (cost assumptions)
-src/creditrisk/     data, transformers, scorecard, models, calibration, metrics, policy,
+configs/            base.yaml, policy.yaml (credit); market.yaml (market risk)
+src/creditrisk/     credit: data, transformers, scorecard, models, calibration, metrics, policy,
                     fairness, stability, pipeline, report, serving, api, cli
-tests/              unit, leakage, artifact, reproduction tests
+src/marketrisk/     market: data (FRED), risk (VaR/ES/backtests/capital), pipeline, report
+tests/              unit, leakage, artifact, reproduction (credit) and market tests
+reports/market/     metrics.json, market_results.md, tables/, figures/
 artifacts/          scorecard.json, challenger_lightgbm.txt, challenger_meta.json, manifest.json
 reports/            metrics.json, results.md, tables/*.csv, figures/*.png
 docs/               data dictionary, model card, technical report, validation report,
@@ -84,7 +98,9 @@ docs/               data dictionary, model card, technical report, validation re
 
 ## Data
 
-Give Me Some Credit (Kaggle, 2011 competition), 150,000 rows, 10 features, target
+Market risk: FRED series (S&P 500, 10-year Treasury yield, VIX), downloaded by `creditrisk market-download`, with SHA-256 manifest.
+
+Credit risk: Give Me Some Credit (Kaggle, 2011 competition), 150,000 rows, 10 features, target
 `SeriousDlqin2yrs` (6.684% positive). The file is **not** redistributed here. See
 [docs/data_dictionary.md](docs/data_dictionary.md) and the `LICENSE` data notice.
 
@@ -93,6 +109,7 @@ Give Me Some Credit (Kaggle, 2011 competition), 150,000 rows, 10 features, targe
 * [Technical report](docs/technical_report.md): problem framing, methodology, experiment design, statistics, results.
 * [Validation report](docs/validation_report.md): independent-review style findings and conclusions.
 * [Model card](docs/model_card.md): intended use, limits, monitoring plan.
+* [Market risk methodology](docs/market/methodology.md) · [Market limitations](docs/market/limitations.md).
 * [Limitations](docs/limitations.md) · [Audit traceability](docs/audit_traceability.md) · [Self-assessment](docs/self_assessment.md) · [Defence Q&A](docs/defense_qa.md)
 
 ## License

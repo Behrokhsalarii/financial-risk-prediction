@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "creditrisk"
+name = "financial-risk-model"
 version = "1.0.0"
-description = "Calibrated consumer credit default scoring: scorecard champion, gradient-boosting challenger, decision policy, fairness and validation evidence."
+description = "Financial risk model: calibrated consumer credit default scoring (scorecard, challenger, cost-based policy, fairness) and market risk (VaR/ES, out-of-sample backtests, Basel traffic light, capital)."
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = { text = "MIT" }
@@ -50,4 +50,5 @@ python_version = "3.11"
 ignore_missing_imports = true
 
 [tool.ruff.lint.per-file-ignores]
+"src/marketrisk/report.py" = ["E501"]
 "src/creditrisk/report.py" = ["E501"]  # long Markdown table rows

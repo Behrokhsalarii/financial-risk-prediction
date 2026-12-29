@@ -1,0 +1,200 @@
+{
+  "data": {
+    "start": "2017-01-03",
+    "end": "2026-12-24",
+    "days": 2491,
+    "oos_days": 1991,
+    "window": 500,
+    "portfolio": {
+      "w_equity": 0.6,
+      "w_bond": 0.4,
+      "mod_duration_bond": 7.0,
+      "portfolio_usd": 100000000
+    }
+  },
+  "backtest": [
+    {
+      "confidence": 0.95,
+      "method": "Historical simulation",
+      "key": "95_hs",
+      "exceptions": 103,
+      "expected": 99.55000000000008,
+      "breach_rate": 0.05173279758915118,
+      "breach_rate_ci_low": 0.03616273229532898,
+      "breach_rate_ci_high": 0.0683073832245103,
+      "kupiec_lr": 0.1245019109524037,
+      "kupiec_p": 0.7242021841123896,
+      "christoffersen_lr": 2.4564337551753397,
+      "christoffersen_p": 0.11704425258722562,
+      "p_breach_after_breach": 0.08737864077669903,
+      "p_breach_after_calm": 0.0492845786963434
+    },
+    {
+      "confidence": 0.95,
+      "method": "Normal, EWMA",
+      "key": "95_norm",
+      "exceptions": 109,
+      "expected": 99.55000000000008,
+      "breach_rate": 0.05474635861376193,
+      "breach_rate_ci_low": 0.04218985434455048,
+      "breach_rate_ci_high": 0.06680060271220492,
+      "kupiec_lr": 0.9172442788367334,
+      "kupiec_p": 0.33819957647389753,
+      "christoffersen_lr": 0.1894088287208433,
+      "christoffersen_p": 0.6634091002781259,
+      "p_breach_after_breach": 0.06422018348623854,
+      "p_breach_after_calm": 0.05422647527910686
+    },
+    {
+      "confidence": 0.95,
+      "method": "Student-t, rolling MLE",
+      "key": "95_t",
+      "exceptions": 125,
+      "expected": 99.55000000000008,
+      "breach_rate": 0.06278252134605726,
+      "breach_rate_ci_low": 0.045693119035660486,
+      "breach_rate_ci_high": 0.08186840783525866,
+      "kupiec_lr": 6.3574099967851225,
+      "kupiec_p": 0.011689205397264812,
+      "christoffersen_lr": 4.6909112653058855,
+      "christoffersen_p": 0.030322562141182785,
+      "p_breach_after_breach": 0.112,
+      "p_breach_after_calm": 0.058981233243967826
+    },
+    {
+      "confidence": 0.99,
+      "method": "Historical simulation",
+      "key": "99_hs",
+      "exceptions": 27,
+      "expected": 19.910000000000018,
+      "breach_rate": 0.013561024610748368,
+      "breach_rate_ci_low": 0.006027122049221497,
+      "breach_rate_ci_high": 0.023116524359618272,
+      "kupiec_lr": 2.294729712321896,
+      "kupiec_p": 0.1298138069808079,
+      "christoffersen_lr": 12.903498269593399,
+      "christoffersen_p": 0.00032796856902173044,
+      "p_breach_after_breach": 0.14814814814814814,
+      "p_breach_after_calm": 0.011716760061130923
+    },
+    {
+      "confidence": 0.99,
+      "method": "Normal, EWMA",
+      "key": "99_norm",
+      "exceptions": 47,
+      "expected": 19.910000000000018,
+      "breach_rate": 0.023606228026117528,
+      "breach_rate_ci_low": 0.016574585635359115,
+      "breach_rate_ci_high": 0.03164239075841286,
+      "kupiec_lr": 26.93302881766442,
+      "kupiec_p": 2.1062850230624264e-07,
+      "christoffersen_lr": 0.6102286465617794,
+      "christoffersen_p": 0.4347017336636373,
+      "p_breach_after_breach": 0.0425531914893617,
+      "p_breach_after_calm": 0.023160061760164694
+    },
+    {
+      "confidence": 0.99,
+      "method": "Student-t, rolling MLE",
+      "key": "99_t",
+      "exceptions": 30,
+      "expected": 19.910000000000018,
+      "breach_rate": 0.015067805123053743,
+      "breach_rate_ci_low": 0.0065293822199899544,
+      "breach_rate_ci_high": 0.026619789050728277,
+      "kupiec_lr": 4.47025483488801,
+      "kupiec_p": 0.03448984726607818,
+      "christoffersen_lr": 6.7130851596329535,
+      "christoffersen_p": 0.009570800142131408,
+      "p_breach_after_breach": 0.1,
+      "p_breach_after_calm": 0.013775510204081633
+    }
+  ],
+  "es_z2": {
+    "hs": -0.2883348180413172,
+    "norm": -0.8486841801386109,
+    "t": -0.35055639728833277
+  },
+  "traffic_light_last250_99": {
+    "hs": {
+      "zone": "green",
+      "plus_factor": 0.0,
+      "exceptions": 3
+    },
+    "norm": {
+      "zone": "yellow",
+      "plus_factor": 0.65,
+      "exceptions": 7
+    },
+    "t": {
+      "zone": "green",
+      "plus_factor": 0.0,
+      "exceptions": 3
+    }
+  },
+  "regime": {
+    "hs": {
+      "breach_rate_high_vix": 0.022155085599194362,
+      "breach_rate_low_vix": 0.00501002004008016,
+      "days_high_vix": 993
+    },
+    "norm": {
+      "breach_rate_high_vix": 0.028197381671701913,
+      "breach_rate_low_vix": 0.01903807615230461,
+      "days_high_vix": 993
+    },
+    "t": {
+      "breach_rate_high_vix": 0.028197381671701913,
+      "breach_rate_low_vix": 0.002004008016032064,
+      "days_high_vix": 993
+    },
+    "vix_median_prev_day": 18.04
+  },
+  "stress": {
+    "covid_crash_2020": {
+      "days": 51,
+      "worst_daily_loss": 0.0660243017019424,
+      "worst_day": "2020-03-16",
+      "hs99_breaches": 9,
+      "norm99_breaches": 6,
+      "t99_breaches": 10,
+      "avg_hs99_var": 0.02196512744460819,
+      "avg_norm99_var": 0.046758307858241165
+    },
+    "rate_shock_2022": {
+      "days": 249,
+      "worst_daily_loss": 0.03110102449203512,
+      "worst_day": "2022-06-13",
+      "hs99_breaches": 6,
+      "norm99_breaches": 8,
+      "t99_breaches": 10,
+      "avg_hs99_var": 0.02210192956664658,
+      "avg_norm99_var": 0.02196271448592223
+    }
+  },
+  "limit": {
+    "daily_var_limit_pct": 2.0,
+    "days_over_limit_99": {
+      "hs": 993,
+      "norm": 336,
+      "t": 885
+    }
+  },
+  "capital": {
+    "portfolio_usd": 100000000,
+    "multiplier": 3.0,
+    "var_10d_usd_last": 5728309.104267955,
+    "avg_var_10d_60d_usd": 5570298.77322452,
+    "capital_usd": 16710896.319673559,
+    "note": "10-day VaR via square-root-of-time"
+  },
+  "headline": {
+    "as_of": "2026-12-24",
+    "var99_1d_usd_hs": 1811450.3910965691,
+    "var99_1d_usd_norm": 1975744.7715649405,
+    "var99_1d_usd_t": 1736527.4065925824,
+    "es975_1d_usd_hs": 1882348.8270253562,
+    "var99_1d_pct_hs": 1.8114503910965691
+  },
+  "runtime_seconds": 229.4
+}

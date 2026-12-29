@@ -66,5 +66,22 @@ def score(
     typer.echo(json.dumps(svc.decide(applicant), indent=2))
 
 
+@app.command("market-download")
+def market_download(force: bool = typer.Option(False, help="Re-download even if present.")) -> None:
+    """Fetch FRED market series (S&P 500, 10y Treasury, VIX) and write a SHA-256 manifest."""
+    from marketrisk.data import download as dl
+
+    typer.echo(json.dumps(dl(force=force), indent=2))
+
+
+@app.command("market-run")
+def market_run() -> None:
+    """Run VaR/ES forecasts, backtests, stress, limits and capital; writes reports/market/."""
+    from marketrisk.pipeline import run
+
+    res = run(verbose=True)
+    typer.echo(json.dumps(res["headline"], indent=2))
+
+
 if __name__ == "__main__":
     app()

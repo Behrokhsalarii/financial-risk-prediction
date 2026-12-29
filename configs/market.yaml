@@ -1,0 +1,14 @@
+# Market-risk configuration. Positions and duration are explicit assumptions (see docs/market/methodology.md).
+portfolio_usd: 100000000        # 100 million USD notional, used only for capital illustration
+w_equity: 0.60                  # long S&P 500 exposure, share of portfolio value
+w_bond: 0.40                    # long 10y Treasury exposure
+mod_duration_bond: 7.0          # approximate modified duration of a 10y par bond (assumption)
+window: 500                     # rolling estimation window, trading days (~2 years)
+alphas_var: [0.95, 0.99]        # VaR confidence levels
+alpha_es: 0.975                 # Expected Shortfall level (Basel FRTB standard)
+ewma_lambda: 0.94
+backtest_last_days: 250         # Basel traffic light horizon
+block_bootstrap: 20
+n_bootstrap: 1000
+daily_var_limit_pct: 2.0        # internal limit: 99% 1-day VaR must stay below 2% of portfolio
+seed: 42

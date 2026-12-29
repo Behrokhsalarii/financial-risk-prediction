@@ -1,4 +1,4 @@
-# Serving image: API only. Training is reproduced with `make all` (needs network for data).
+# Serving image: API only. Reproduce training with `make all` (needs network for data).
 FROM python:3.12-slim
 WORKDIR /app
 COPY pyproject.toml README.md ./

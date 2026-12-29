@@ -1,0 +1,13 @@
+{
+  "source": "FRED",
+  "series": [
+    "SP500",
+    "DGS10",
+    "VIXCLS"
+  ],
+  "sha256": {
+    "SP500.csv": "607758cd7488b24668b09aaca8a1b458170fc30aabde0d910e4faede9712020b",
+    "DGS10.csv": "38e550c57ee89f16ef0efa8971654007edec4c848b34b67713b720c062f0e2ed",
+    "VIXCLS.csv": "a4c138def21a397227c16faee3fe189fbb5bc73308dee7895464154677b640c6"
+  }
+}
